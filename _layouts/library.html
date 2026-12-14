@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{ page.title | escape }}{% if page.kind == 'playbook' %} · ICM Playbooks{% endif %}</title>
+<style>
+:root{font:17px/1.65 system-ui,sans-serif;color:#172b29;background:#f5f7f1;--accent:#235649;--line:#d5dfd4;--muted:#475b52}
+*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.18em}a:focus-visible{outline:3px solid #ae6e21;outline-offset:3px}.wrap{max-width:48rem;margin:0 auto;padding:0 1.3rem}.top{border-bottom:1px solid var(--line)}.top .wrap{padding-block:1rem}header a{font-size:.88rem;letter-spacing:.09em;font-weight:800;text-decoration:none}main{padding-block:clamp(2rem,6vw,4rem)}h1,h2,h3{line-height:1.18;letter-spacing:-.03em}h1{font-family:Georgia,serif;font-size:clamp(2.4rem,8vw,4rem);font-weight:normal;margin:.2rem 0 .85rem}h2{font-size:1.35rem;margin:0 0 .65rem}h3{font-size:1.17rem;margin:1.75rem 0 .6rem}p{margin:.45rem 0 1rem}.label{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--accent)}.lead{font-size:1.05rem;color:var(--muted);max-width:36rem}.cards{list-style:none;padding:0;margin:1.6rem 0 2rem;display:grid;gap:.8rem}.card{display:block;background:#fff;border:1px solid var(--line);border-radius:.85rem;padding:1rem 1.15rem;text-decoration:none}.card:hover{border-color:var(--accent)}.card strong{display:block;text-decoration:underline}.card span{display:block;color:var(--muted);margin-top:.25rem;font-size:.94rem}.guide{padding:1.15rem;background:#e8eee5;border-radius:.85rem}.guide p:last-child{margin-bottom:0}code{overflow-wrap:anywhere;font-size:.85em;color:#253f35}blockquote{margin:1.5rem 0;padding:.15rem 1rem;border-left:3px solid #7b9a86;color:var(--muted)}ul,ol{padding-left:1.3rem}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.87rem}footer .wrap{padding-block:1.05rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="{{ '/' | relative_url }}">ICM PLAYBOOKS</a></div></header>
+<main class="wrap">
+{% if page.kind == 'playbook' %}
+  <div class="label">Playbook</div>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="lead">{{ page.summary | escape }}</p>
+  {{ content }}
+  <p><a href="{{ site.github.repository_url }}/blob/{{ site.github.source.branch }}/{{ page.path | uri_escape }}">View Markdown on GitHub</a></p>
+{% else %}
+  <div class="label">Folder library</div>
+  <h1>ICM Playbooks</h1>
+  <p class="lead">A home for repeatable work. Open a playbook to see what each stage reads, does, and saves. Share its link when you want someone to follow it.</p>
+  <ul class="cards">
+  {% assign playbooks = site.pages | where: 'kind', 'playbook' | sort_natural: 'title' %}
+  {% for item in playbooks %}
+    <li><a class="card" href="{{ item.url | relative_url }}"><strong>{{ item.title | escape }}</strong><span>{{ item.summary | escape }}</span></a></li>
+  {% endfor %}
+  </ul>
+  <section class="guide" aria-labelledby="add-heading">
+    <h2 id="add-heading">Add a playbook</h2>
+    <ol>
+      <li>Open <a href="{{ site.github.repository_url }}">the GitHub repository</a> while signed in. Choose <strong>Add file → Create new file</strong> at the repo root.</li>
+      <li>Enter <code>playbooks/your-playbook/index.md</code> as the path. Copy the starter file, keep its <code>layout</code> and <code>kind</code> lines, and change the title, summary, and steps.</li>
+      <li>Commit the file to the publishing branch. When GitHub Pages finishes updating, open the new playbook here and share its link.</li>
+    </ol>
+    <p>No sign-in to read here. The files are public, so keep private notes and keys out. This site does not run workflows.</p>
+  </section>
+{% endif %}
+</main>
+<footer><div class="wrap">Plain Markdown, stored in <a href="{{ site.github.repository_url }}">GitHub</a>.</div></footer>
+</body>
+</html>
